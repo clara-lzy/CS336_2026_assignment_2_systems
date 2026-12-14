@@ -1,0 +1,24 @@
+prompt_text: "Once upon a time,"
+# prompt_text: "Hello, I want to learn how to use python."
+# prompt_text: "What is it?"
+
+sampling_params:
+  T: 0.6  # Softmax temperature.
+  top_p: 0.6  # Top-p sampling probability.
+
+text_generator:
+  model_params_filepath: "data/checkpoints_TinyStoriesV2-GPT4-train/checkpoint_final.pth"
+  tokenizer_filepath: "data/tokenizer_TinyStoriesV2-GPT4-train/tokenizer.json"
+
+  context_length: 256
+
+  model:
+    device: cuda
+    dtype: null
+    vocab_size: 10000
+    num_layers: 4
+    d_model: 512
+    num_heads: 16
+    d_ff: 1344
+    use_mask: true
+    theta_rope: 10000

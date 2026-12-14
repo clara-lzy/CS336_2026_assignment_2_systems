@@ -1,0 +1,23 @@
+# prompt_text: "In America, people"
+prompt_text: "A few unflattering reviews are to be expected with any hotel, particularly one whose rates start at $49 per night. But while complaints about shabby rooms and thin towels are common in the industry, ones like these, from TripAdvisor.com, are not: “It is a clean hotel but there are a lot of homeless people there.” “Run far far away!!!!! This is a homeless shelter, not a hotel!” “DO NOT STAY HERE UNLESS YOU ARE HOMELESS… All of the workers are former addicts/homeless people.”"
+
+sampling_params:
+  T: 0.7  # Softmax temperature.
+  top_p: 0.9  # Top-p sampling probability.
+
+text_generator:
+  model_params_filepath: "data/checkpoints_owt_tinymodel/checkpoint_final.pth"
+  tokenizer_filepath: "data/tokenizer_owt_train/tokenizer.json"
+
+  context_length: 256
+
+  model:
+    device: cuda
+    dtype: null
+    vocab_size: 32000
+    num_layers: 4
+    d_model: 512
+    num_heads: 16
+    d_ff: 1344
+    use_mask: true
+    theta_rope: 10000

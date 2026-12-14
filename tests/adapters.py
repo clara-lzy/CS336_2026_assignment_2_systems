@@ -1,8 +1,12 @@
 from __future__ import annotations
+from math import dist
 
 import torch
-
-
+from cs336_systems.flash_attention_2.flash_attention_2_torch import FlashAttention2Torch
+from cs336_systems.flash_attention_2.flash_attention_2_triton import FlashAttention2
+from cs336_systems.distributed_training.ddp_overlap_computation_communication import DDPOverlapComputationCommunication
+from cs336_systems.distributed_training.optimizer_state_sharding import OptimizerStateSharding
+from cs336_systems.distributed_training.fsdp import FSDP
 
 def get_flashattention_autograd_function_pytorch() -> type:
     """
@@ -14,6 +18,7 @@ def get_flashattention_autograd_function_pytorch() -> type:
         A class object (not an instance of the class)
     """
     # For example: return MyFlashAttnAutogradFunctionClass
+    return FlashAttention2Torch
     raise NotImplementedError
 
 
@@ -29,6 +34,7 @@ def get_flashattention_autograd_function_triton() -> type:
     Returns:
         A class object (not an instance of the class)
     """
+    return FlashAttention2
     # For example: return MyTritonFlashAttentionAutogradFunctionClass
     raise NotImplementedError
 
@@ -51,6 +57,7 @@ def get_ddp(module: torch.nn.Module) -> torch.nn.Module:
         Instance of a DDP class.
     """
     # For example: return DDP(module)
+    return DDPOverlapComputationCommunication(module)
     raise NotImplementedError
 
 
@@ -66,7 +73,8 @@ def ddp_on_after_backward(ddp_model: torch.nn.Module, optimizer: torch.optim.Opt
             Optimizer being used with the DDP-wrapped model.
     """
     # For example: ddp_model.finish_gradient_synchronization()
-    raise NotImplementedError
+    ddp_model.finish_gradient_synchronization()
+    #raise NotImplementedError
 
 
 def get_fsdp(module: torch.nn.Module, compute_dtype: torch.dtype | None = None) -> torch.nn.Module:
@@ -85,6 +93,7 @@ def get_fsdp(module: torch.nn.Module, compute_dtype: torch.dtype | None = None) 
         Instance of an FSDP class.
     """
     # For example: return FSDP(module, compute_dtype=compute_dtype)
+    return FSDP(module, compute_dtype=compute_dtype, test_mode=True)
     raise NotImplementedError
 
 
@@ -100,7 +109,9 @@ def fsdp_on_after_backward(fsdp_model: torch.nn.Module, optimizer: torch.optim.O
             Optimizer being used with the FSDP-wrapped model.
     """
     # For example: fsdp_model.finish_gradient_synchronization()
-    raise NotImplementedError
+    fsdp_model.finish_gradient_synchronization()
+
+    #raise NotImplementedError
 
 
 def fsdp_gather_full_params(fsdp_model: torch.nn.Module) -> dict[str, torch.Tensor]:
@@ -114,6 +125,8 @@ def fsdp_gather_full_params(fsdp_model: torch.nn.Module) -> dict[str, torch.Tens
     Returns:
         State dictionary mapping parameter names to full (unsharded) tensors.
     """
+    return fsdp_model.generate_full_module_state_dict()
+        
     raise NotImplementedError
 
 
@@ -133,4 +146,5 @@ def get_sharded_optimizer(params, optimizer_cls: type[torch.optim.Optimizer], **
     Returns:
         Instance of sharded optimizer.
     """
+    return OptimizerStateSharding(params, optimizer_cls, **kwargs)
     raise NotImplementedError

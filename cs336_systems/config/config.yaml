@@ -1,0 +1,64 @@
+
+batch_size: 4
+context_length: 512
+
+optimizer:
+  lr: 0.001 
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.01
+
+model_small:
+  device: cuda
+  dtype: null
+  vocab_size: 10000
+  num_layers: 12
+  d_model: 768
+  num_heads: 12
+  d_ff: 3072
+  use_mask: true
+  theta_rope: 10000
+
+model_medium:
+  device: cuda
+  dtype: null
+  vocab_size: 10000
+  num_layers: 24
+  d_model: 1024
+  num_heads: 16
+  d_ff: 4096
+  use_mask: true
+  theta_rope: 10000
+
+model_large:
+  device: cuda
+  dtype: null
+  vocab_size: 10000
+  num_layers: 36
+  d_model: 1280
+  num_heads: 20
+  d_ff: 5120
+  use_mask: true
+  theta_rope: 10000
+
+model_xl:
+  device: cuda
+  dtype: null
+  vocab_size: 10000
+  num_layers: 32
+  d_model: 2560
+  num_heads: 32
+  d_ff: 10240
+  use_mask: true
+  theta_rope: 10000
+
+model_10b:
+  device: cuda
+  dtype: null
+  vocab_size: 10000
+  num_layers: 50
+  d_model: 4608
+  num_heads: 36
+  d_ff: 12288
+  use_mask: true
+  theta_rope: 10000
